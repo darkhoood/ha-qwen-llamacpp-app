@@ -1,0 +1,62 @@
+configuration:
+  model_repo:
+    name: Model repository
+    description: >-
+      Hugging Face repository that holds the GGUF model file, written as
+      owner/name. Only change this to use a different model.
+  model_file:
+    name: Model file
+    description: >-
+      Name of the .gguf file inside that repository. Qwen3.5-2B-Q8_0.gguf
+      (2.0 GB) gives the best quality, Qwen3.5-2B-Q4_K_M.gguf (1.3 GB) needs
+      less memory. The file is downloaded once, on the first start.
+  thinking:
+    name: Thinking mode
+    description: >-
+      Let the model reason step by step before it answers. Often smarter, but
+      much slower on weak hardware. Off by default for this model.
+  reasoning_budget:
+    name: Thinking token limit
+    description: >-
+      Most tokens the model may spend thinking before it has to answer.
+      0 means no limit. Only used when thinking mode is on.
+  context_size:
+    name: Context size (tokens)
+    description: >-
+      How much text (question, chat history and thinking) the model can keep
+      in mind. Larger values use more RAM. Use at least 8192 with thinking mode.
+  threads:
+    name: CPU threads
+    description: >-
+      CPU threads used for generation. Use 1 to leave a core free for Home
+      Assistant on a dual-core machine (slower answers).
+  prompt_cache_mb:
+    name: Prompt cache (MiB)
+    description: >-
+      RAM used to cache earlier prompts. The llama.cpp default of 8192 MiB is
+      far too large for a small machine. 0 turns the cache off.
+  idle_sleep_seconds:
+    name: Unload after idle (seconds)
+    description: >-
+      Unload the model from RAM after this many seconds without requests. It
+      is loaded again on the next request. 0 keeps it loaded.
+  temperature:
+    name: Temperature (optional)
+    description: >-
+      Leave empty for the recommended value (0.7, or 1.0 in thinking mode).
+  top_p:
+    name: Top-p (optional)
+    description: >-
+      Leave empty for the recommended value (0.8, or 0.95 in thinking mode).
+  api_key:
+    name: API key (optional)
+    description: >-
+      If set, API clients must send it as a Bearer token. Enter the same key
+      in the settings of the web chat page.
+  extra_args:
+    name: Extra llama-server arguments (optional)
+    description: >-
+      Advanced. Extra command-line arguments for llama-server, separated by
+      spaces (no quoting).
+network:
+  8080/tcp: Web chat UI and OpenAI-compatible API
