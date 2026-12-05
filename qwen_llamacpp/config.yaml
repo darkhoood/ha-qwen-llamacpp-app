@@ -1,0 +1,43 @@
+# Home Assistant app configuration
+# Reference: https://developers.home-assistant.io/docs/apps/configuration
+name: "Qwen3.5 Local Chat (llama.cpp)"
+version: "0.1.0"
+slug: qwen_llamacpp
+description: "Private text chat with Qwen3.5-2B, running locally with llama.cpp. No cloud."
+arch:
+  - amd64
+startup: application
+# Not started with Home Assistant by default: the model needs about 2.5 GB of RAM.
+# Switch "Start on boot" on in the app page if you want it always available.
+boot: manual
+ports:
+  8080/tcp: 8080
+ports_description:
+  8080/tcp: "Web chat UI and OpenAI-compatible API"
+webui: "http://[HOST]:[PORT:8080]"
+# The model file is large and can be downloaded again, so keep it out of HA backups.
+backup_exclude:
+  - "*.gguf"
+  - "*.part"
+options:
+  model_repo: "unsloth/Qwen3.5-2B-GGUF"
+  model_file: "Qwen3.5-2B-Q8_0.gguf"
+  thinking: false
+  reasoning_budget: 1024
+  context_size: 8192
+  threads: 2
+  prompt_cache_mb: 512
+  idle_sleep_seconds: 900
+schema:
+  model_repo: "str"
+  model_file: "str"
+  thinking: "bool"
+  reasoning_budget: "int(0,32768)"
+  context_size: "int(512,32768)"
+  threads: "int(1,16)"
+  prompt_cache_mb: "int(0,8192)"
+  idle_sleep_seconds: "int(0,86400)"
+  temperature: "float(0,2)?"
+  top_p: "float(0,1)?"
+  api_key: "password?"
+  extra_args: "str?"
