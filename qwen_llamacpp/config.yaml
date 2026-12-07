@@ -1,7 +1,7 @@
 # Home Assistant app configuration
 # Reference: https://developers.home-assistant.io/docs/apps/configuration
 name: "Qwen3.5 Local Chat (llama.cpp)"
-version: "0.1.0"
+version: "0.1.1"
 slug: qwen_llamacpp
 description: "Private text chat with Qwen3.5-2B, running locally with llama.cpp. No cloud."
 arch:
