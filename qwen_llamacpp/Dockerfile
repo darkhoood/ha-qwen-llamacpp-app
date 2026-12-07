@@ -26,6 +26,6 @@ RUN chmod a+x /run.sh
 
 # The base image defines its own ENTRYPOINT and HEALTHCHECK. Replace both: the
 # first start downloads the model, during which /health cannot answer yet.
-HEALTHCHECK NONE
+HEALTHCHECK --interval=15s --timeout=5s --start-period=60m --retries=3 CMD curl -fsS -o /dev/null http://127.0.0.1:8080/health || exit 1
 ENTRYPOINT []
 CMD ["/run.sh"]
